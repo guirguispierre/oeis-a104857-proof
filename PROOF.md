@@ -233,4 +233,163 @@ A positive integer is missing from the distinct-subset-sum semigroup exactly whe
 \]
 This gives a linear-time arithmetic test after the Lucas 3-step terms up to \(n\) have been generated, and in particular an exact characterization of A104857.
 
-The OEIS comment asks for an analogue of the Wilson/Agol result for A054770. The present theorem supplies an exact algorithmic membership characterization, but it does **not** give a Beatty-type or otherwise closed \(n\)-th-term formula for A104857. It should therefore be described as a partial resolution of that request, not as a complete analogue of the Wilson/Agol formula.
+The OEIS comment asks for an analogue of the Wilson/Agol result for A054770. The theorem above supplies an exact algorithmic membership characterization. The next section strengthens it to an exact morphic enumeration of the sequence, though still not a one-line Beatty \(n\)-th-term formula.
+
+## 7. Canonical high parts and their order
+
+It is convenient to reindex the high terms as
+\[
+v_0=7,\qquad v_1=11,\qquad v_2=21,\qquad
+v_{i+3}=v_{i+2}+v_{i+1}+v_i .
+\]
+Thus \(v_i=w_{i+2}\). Also define the usual positive tribonacci place values by
+\[
+t_0=1,\qquad t_1=2,\qquad t_2=4,\qquad
+t_{i+3}=t_{i+2}+t_{i+1}+t_i .
+\]
+A finite binary digit vector is **admissible** when it has no three consecutive digits equal to \(1\). Carlitz, Scoville, and Hoggatt proved that every nonnegative integer has a unique representation as a sum of distinct \(t_i\) whose digit vector is admissible. Write \(\rho(N)\) for this digit vector.
+
+### Lemma 6: dominance of the leading digit
+
+For \(x=t\) or \(x=v\), let \(M_j(x)\) be the largest admissible sum using only indices below \(j\). Then, for every \(j\ge1\),
+\[
+x_j-M_j(x)=
+\begin{cases}
+1,&x=t,\\[2mm]
+4,&x=v,\ j\equiv1\pmod3,\\
+3,&x=v,\ j\equiv2\pmod3,\\
+7,&x=v,\ j\equiv0\pmod3.
+\end{cases}
+\]
+
+**Proof.** Partition the indices below \(j\) into disjoint consecutive triples, leaving one or two smallest indices outside the triples when \(j\not\equiv0\pmod3\). In each triple at least one index must be omitted. Since the weights increase with their indices, the largest possible sum is bounded by omitting the smallest index in each triple. That bound is attained by the following periodic patterns:
+
+- if \(j=3q\), omit \(0,3,6,\ldots,3q-3\);
+- if \(j=3q+1\), omit \(1,4,7,\ldots,3q-2\);
+- if \(j=3q+2\), omit \(2,5,8,\ldots,3q-1\),
+
+and take every remaining index below \(j\). None of these selections contains three consecutive indices, so they give \(M_j(x)\) exactly.
+
+For \(j=1,2,3\), direct evaluation gives
+\[
+x_1-x_0,\qquad x_2-(x_0+x_1),\qquad x_3-(x_1+x_2),
+\]
+namely \(1,1,1\) for \(x=t\) and \(4,3,7\) for \(x=v\). Passing from \(j\) to \(j+3\) adds the two larger terms of the next triple to the maximum, so
+\[
+M_{j+3}(x)-M_j(x)=x_{j+2}+x_{j+1}.
+\]
+But the recurrence gives
+\[
+x_{j+3}-x_j=x_{j+2}+x_{j+1}.
+\]
+Hence \(x_j-M_j(x)\) is constant within each residue class modulo \(3\), proving the displayed formula. \(\square\)
+
+Consequently, if two admissible digit vectors first differ at their highest differing index \(j\), the sign of their evaluation difference is determined by the digit at \(j\): the possible contribution of all lower digits is at most \(M_j(x)<x_j\). Thus the ordering of admissible digit vectors by evaluation is the same for \(t\) and for \(v\).
+
+For \(N\ge1\), define
+\[
+h_N=\sum_i \rho(N)_i\,v_i,
+\]
+the evaluation of the ordinary tribonacci representation of \(N\) in the high Lucas weights \(v_i\). Since the \(t\)-evaluations occur in the order \(1,2,3,\ldots\), the order equivalence above implies that
+\[
+h_1<h_2<h_3<\cdots .
+\]
+
+These are exactly the positive high parts that can occur in the greedy reduction. Indeed, a greedy reduction cannot select three consecutive high indices \(i,i+1,i+2\): before the largest of the three was selected, the current remainder was smaller than \(v_{i+3}\), while the sum of the three is exactly \(v_{i+3}\). Conversely, if \(j\) is the highest occupied position in a canonical evaluation \(h_N\), then the whole evaluation is an admissible sum using indices at most \(j\), hence is at most \(M_{j+1}(v)<v_{j+1}\). Since it is at least \(v_j\), the first term chosen by the greedy algorithm is exactly \(v_j\); repeating the argument on the remainder shows that greedy expansion selects precisely the positions at which \(\rho(N)\) has digit \(1\). Thus \(h_1,h_2,\ldots\) is the increasing enumeration of all positive canonical high parts.
+
+## 8. The tribonacci-word gap law
+
+Let
+\[
+\mathcal T=\mathcal T_1\mathcal T_2\mathcal T_3\ldots
+\]
+be the tribonacci word, the fixed point of
+\[
+a\mapsto ab,\qquad b\mapsto ac,\qquad c\mapsto a.
+\]
+Duchêne and Rigo proved that, with the tribonacci representation written most-significant digit first,
+\[
+\mathcal T_m=
+\begin{cases}
+a,&\rho(m-1)\text{ ends in }0,\\
+b,&\rho(m-1)\text{ ends in }01,\\
+c,&\rho(m-1)\text{ ends in }11.
+\end{cases}
+\]
+Leading zeroes may be supplied when needed for the two-digit suffixes.
+
+### Lemma 7: successor increments
+
+For every \(N\ge1\),
+\[
+h_{N+1}-h_N=
+\begin{cases}
+7,&\rho(N)\text{ ends in }0,\\
+4,&\rho(N)\text{ ends in }01,\\
+3,&\rho(N)\text{ ends in }11.
+\end{cases}
+\]
+
+**Proof.** Consider the least-significant digits of \(\rho(N)\). Exactly one of the three displayed suffix types occurs: if the lowest digit is \(1\) and the next digit is also \(1\), admissibility forces the digit in position \(2\) to be \(0\).
+
+Adding one in the \(t\)-system may be performed by the following raw adjustment, followed by carrying:
+
+- suffix \(0\): add one unit at position \(0\);
+- suffix \(01\): remove the unit at position \(0\) and add one at position \(1\);
+- suffix \(11\): remove the units at positions \(0,1\) and add one at position \(2\).
+
+In each case the raw \(t\)-evaluation increases by exactly \(1\), because \(t_0=1\), \(t_1-t_0=1\), and \(t_2-t_1-t_0=1\). Whenever three consecutive positions \(i,i+1,i+2\) are occupied, replace them by one unit at position \(i+3\). This carry preserves both the \(t\)- and \(v\)-evaluations because both sequences satisfy
+\[
+x_{i+3}=x_{i+2}+x_{i+1}+x_i.
+\]
+Choose the largest such triple at each step. Its target position \(i+3\) is unoccupied, since otherwise positions \(i+1,i+2,i+3\) would already form a larger triple. Each carry decreases the number of occupied positions by two, so the process terminates in the unique admissible representation of \(N+1\).
+
+Therefore all carrying cancels in the \(v\)-evaluation, and the total increment is just the raw \(v\)-adjustment:
+\[
+v_0=7,\qquad v_1-v_0=11-7=4,\qquad
+v_2-v_1-v_0=21-11-7=3.
+\]
+This proves the lemma. \(\square\)
+
+Combining Lemma 7 with the Duchêne–Rigo suffix theorem gives the exact gap law
+\[
+h_{N+1}-h_N=
+\begin{cases}
+7,&\mathcal T_{N+1}=a,\\
+4,&\mathcal T_{N+1}=b,\\
+3,&\mathcal T_{N+1}=c.
+\end{cases}
+\]
+
+## 9. Exact morphic enumeration of A104857
+
+The first positive high part is \(h_1=7\). Before it, the representable positive integers using only \(1,3\) are \(1,3,4\), so the initial missing integers are
+\[
+2,5,6.
+\]
+
+Now consider a gap \(h_{N+1}-h_N\). Every integer strictly between the two high parts has \(h_N\) as its greedy high part. If such an integer is \(h_N+s\), its terminal greedy residue is exactly \(s\), because \(0<s<h_{N+1}-h_N\le7\). The main theorem therefore gives:
+
+- gap \(3\): only \(h_N+2\) is missing;
+- gap \(4\): only \(h_N+2\) is missing;
+- gap \(7\): exactly \(h_N+2,h_N+5,h_N+6\) are missing.
+
+Equivalently, for \(m=N+1\ge2\):
+
+\[
+\boxed{
+\begin{aligned}
+\mathcal T_m=a&\Longrightarrow
+   h_{m-1}+2,\ h_{m-1}+5,\ h_{m-1}+6\in\mathrm{A104857},\\
+\mathcal T_m\in\{b,c\}&\Longrightarrow
+   h_{m-1}+2\in\mathrm{A104857},
+\end{aligned}}
+\]
+and these formulas, together with the initial terms \(2,5,6\), generate every term of A104857 exactly once in increasing order.
+
+Here \(h_N\) is computed exactly by writing \(N\) in tribonacci representation and evaluating the same digits in the high Lucas weights \(7,11,21,\ldots\). Thus the sequence has a rigorous morphic/odometer enumeration. This is substantially stronger than the greedy membership test, but it is still not a closed Beatty-type \(n\)-th-term formula.
+
+## References
+
+- L. Carlitz, R. Scoville, and V. E. Hoggatt, Jr., “Fibonacci representations of higher order,” *Fibonacci Quarterly* 10 (1972), 43–69.
+- E. Duchêne and M. Rigo, “A morphic approach to combinatorial games: the Tribonacci case,” *RAIRO—Theoretical Informatics and Applications* 42 (2008), 375–393.
