@@ -361,14 +361,28 @@ h_{N+1}-h_N=
 \end{cases}
 \]
 
-## 9. Exact morphic enumeration of A104857
+## 9. Greedy high parts are lexicographically maximal
+
+Order admissible digit vectors lexicographically from the highest index downward: at the highest index where two vectors differ, the vector with digit \(1\) there is larger.
+
+### Lemma 8
+
+For every nonnegative integer \(x\), the digit vector produced by the high-term greedy algorithm is the lexicographically largest admissible digit vector whose \(v\)-evaluation is at most \(x\).
+
+**Proof.** Induct on the greedy recursion. Let \(j\) be the largest index with \(v_j\le x\); the greedy algorithm selects \(v_j\). No admissible vector with a larger leading index can have evaluation at most \(x\). A vector whose leading index is smaller than \(j\) is already lexicographically smaller than the greedy vector at position \(j\). Hence only vectors also selecting \(v_j\) need be compared.
+
+After deleting that common leading digit, every remaining suffix has evaluation at most \(x-v_j\). By induction, the recursively produced greedy suffix is lexicographically largest among admissible suffixes within that bound. Restoring the common digit \(1\) at position \(j\) preserves the comparison. Therefore the full greedy vector is lexicographically largest. \(\square\)
+
+In particular, suppose \(h_N\le x<h_{N+1}\). Since \(h_N\) itself is an admissible high evaluation not exceeding \(x\), Lemma 8 implies that the greedy high part of \(x\) is lexicographically at least that of \(h_N\). By the order equivalence proved after Lemma 6, its value is therefore at least \(h_N\). It is also a canonical high part and is at most \(x<h_{N+1}\). Because \(h_N\) and \(h_{N+1}\) are consecutive canonical high parts, the greedy high part must be exactly \(h_N\).
+
+## 10. Exact morphic enumeration of A104857
 
 The first positive high part is \(h_1=7\). Before it, the representable positive integers using only \(1,3\) are \(1,3,4\), so the initial missing integers are
 \[
 2,5,6.
 \]
 
-Now consider a gap \(h_{N+1}-h_N\). Every integer strictly between the two high parts has \(h_N\) as its greedy high part. If such an integer is \(h_N+s\), its terminal greedy residue is exactly \(s\), because \(0<s<h_{N+1}-h_N\le7\). The main theorem therefore gives:
+Now consider a gap \(h_{N+1}-h_N\). By Lemma 8 and the paragraph following it, every integer strictly between the two high parts has \(h_N\) as its greedy high part. If such an integer is \(h_N+s\), its terminal greedy residue is exactly \(s\), because \(0<s<h_{N+1}-h_N\le7\). The main theorem therefore gives:
 
 - gap \(3\): only \(h_N+2\) is missing;
 - gap \(4\): only \(h_N+2\) is missing;
@@ -389,7 +403,7 @@ and these formulas, together with the initial terms \(2,5,6\), generate every te
 
 Here \(h_N\) is computed exactly by writing \(N\) in tribonacci representation and evaluating the same digits in the high Lucas weights \(7,11,21,\ldots\). Thus the sequence has a rigorous morphic/odometer enumeration. This is substantially stronger than the greedy membership test, but it is still not a closed Beatty-type \(n\)-th-term formula.
 
-## 10. Exact natural density
+## 11. Exact natural density
 
 The letter frequencies of the tribonacci word are exact. If \(\alpha\) is the tribonacci constant,
 \[
