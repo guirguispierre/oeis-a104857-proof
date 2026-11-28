@@ -25,7 +25,7 @@ Therefore the A104857 nonrepresentable positive integers are exactly the integer
 2, 5, or 6.
 ```
 
-This is an exact algorithmic membership characterization of A104857. `PROOF.md` also proves a stronger morphic enumeration: the gaps between canonical high parts are exactly `7`, `4`, or `3` according to the letters of the tribonacci word, and these gaps generate every missing integer exactly. This is a rigorous tribonacci-word/odometer analogue of the requested Wilson/Agol-style description, but it is still not a closed Beatty-type nth-term formula; the repository does not claim that stronger unresolved form.
+This is an exact algorithmic membership characterization of A104857. `PROOF.md` also proves a stronger morphic enumeration: the gaps between canonical high parts are exactly `7`, `4`, or `3` according to the letters of the tribonacci word, and these gaps generate every missing integer exactly. This is a rigorous tribonacci-word/odometer analogue of the requested Wilson/Agol-style description. It also gives the exact natural density `(3α²+α+1)/(7α²+4α+3) = 0.381580077680607449...`, where `α³=α²+α+1`. It is still not a closed Beatty-type nth-term formula; the repository does not claim that stronger unresolved form.
 
 ## Proof method
 

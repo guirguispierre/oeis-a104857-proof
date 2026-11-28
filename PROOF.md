@@ -389,6 +389,46 @@ and these formulas, together with the initial terms \(2,5,6\), generate every te
 
 Here \(h_N\) is computed exactly by writing \(N\) in tribonacci representation and evaluating the same digits in the high Lucas weights \(7,11,21,\ldots\). Thus the sequence has a rigorous morphic/odometer enumeration. This is substantially stronger than the greedy membership test, but it is still not a closed Beatty-type \(n\)-th-term formula.
 
+## 10. Exact natural density
+
+The letter frequencies of the tribonacci word are exact. If \(\alpha\) is the tribonacci constant,
+\[
+\alpha^3=\alpha^2+\alpha+1,\qquad \alpha=1.839286755214161\ldots,
+\]
+then
+\[
+\operatorname{freq}(a)=\frac1\alpha,\qquad
+\operatorname{freq}(b)=\frac1{\alpha^2},\qquad
+\operatorname{freq}(c)=\frac1{\alpha^3}.
+\]
+Indeed, the incidence matrix of \(a\mapsto ab,\ b\mapsto ac,\ c\mapsto a\) is
+\[
+\begin{pmatrix}1&1&1\\1&0&0\\0&1&0\end{pmatrix},
+\]
+whose Perron root is \(\alpha\); the normalized positive Perron eigenvector is the displayed frequency vector, with normalization using \(\alpha^3=\alpha^2+\alpha+1\).
+
+Over a long initial segment of the gap word, the expected number of missing integers contributed per gap is therefore
+\[
+3\operatorname{freq}(a)+\operatorname{freq}(b)+\operatorname{freq}(c),
+\]
+while the expected length of the corresponding integer interval is
+\[
+7\operatorname{freq}(a)+4\operatorname{freq}(b)+3\operatorname{freq}(c).
+\]
+Since the morphic enumeration accounts for every missing integer exactly, the natural density of A104857 is the ratio
+\[
+\boxed{
+\delta(\mathrm{A104857})
+=\frac{3/\alpha+1/\alpha^2+1/\alpha^3}
+       {7/\alpha+4/\alpha^2+3/\alpha^3}
+=\frac{3\alpha^2+\alpha+1}{7\alpha^2+4\alpha+3}}
+\]
+or numerically
+\[
+\delta(\mathrm{A104857})
+=0.3815800776806074490546695619289383738944\ldots .
+\]
+
 ## References
 
 - L. Carlitz, R. Scoville, and V. E. Hoggatt, Jr., “Fibonacci representations of higher order,” *Fibonacci Quarterly* 10 (1972), 43–69.
